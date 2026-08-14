@@ -1,28 +1,34 @@
 package ar.edu.donaciones.controllers;
 
+import ar.edu.donaciones.dto.PerfilDto;
 import ar.edu.donaciones.model.Donante;
 import ar.edu.donaciones.model.Hospital;
+import ar.edu.donaciones.model.Usuario;
 import ar.edu.donaciones.service.LoginService;
+import ar.edu.donaciones.service.PerfilService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/perfil")
 public class PerfilController {
 
     private LoginService loginService;
+    private PerfilService perfilService;
 
     @Autowired
-    public PerfilController(LoginService loginService) {
+    public PerfilController(LoginService loginService, PerfilService perfilService) {
         this.loginService = loginService;
+        this.perfilService = perfilService;
     }
 
     @GetMapping("/donante/{idUsuario}")
-    public Donante perfilDonante(@PathVariable Long idUsuario) {
+    public Donante perfilDonante(@PathVariable Long idUsuario, HttpSession session) {
+        Donante donante = loginService.buscarDonante(idUsuario);
+
+        session.setAttribute("donante", donante);
+
         return loginService.buscarDonante(idUsuario);
     }
 
@@ -33,5 +39,10 @@ public class PerfilController {
 
         session.setAttribute("hospital", hospital);
         return hospital;
+    }
+
+    @PutMapping("/editar-perfil/{idUsuario}")
+    public Donante actualizarPerfilDonante(@PathVariable Long idUsuario, @RequestBody PerfilDto perfilDto) {
+        return perfilService.editarPerfil(idUsuario, perfilDto);
     }
 }
