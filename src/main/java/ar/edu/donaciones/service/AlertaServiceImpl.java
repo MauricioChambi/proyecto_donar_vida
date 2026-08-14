@@ -1,6 +1,8 @@
 package ar.edu.donaciones.service;
 
+import ar.edu.donaciones.dto.DetallesAlertaDto;
 import ar.edu.donaciones.dto.RegistroAlertaDto;
+import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.model.Alerta;
 import ar.edu.donaciones.model.Hospital;
 import ar.edu.donaciones.repository.AlertaRepository;
@@ -32,5 +34,26 @@ public class AlertaServiceImpl implements AlertaService{
         alerta.setHospital(hospital);
 
         return alertaRepository.save(alerta);
+    }
+
+    @Override
+    public Alerta buscarAlerta(Long id) {
+        Alerta alerta = alertaRepository.findById(id)
+                .orElseThrow(() -> new AlertaNoEncontradaException("alerta no encontrada"));
+
+        return alerta;
+    }
+
+    @Override
+    public DetallesAlertaDto detallesAlerta(Alerta alerta) {
+        DetallesAlertaDto detallesAlertaDto = new DetallesAlertaDto();
+
+        detallesAlertaDto.setFecha(alerta.getFecha());
+        detallesAlertaDto.setTiempo(alerta.getTiempo());
+        detallesAlertaDto.setDescripcion(alerta.getDescripcion());
+        detallesAlertaDto.setTipoUrgencia(alerta.getTipoUrgencia());
+        detallesAlertaDto.setTipoSangre(alerta.getTipoSangre());
+
+        return detallesAlertaDto;
     }
 }
