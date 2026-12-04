@@ -5,11 +5,13 @@ import ar.edu.donaciones.dto.RegistroAlertaDto;
 import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.model.Alerta;
 import ar.edu.donaciones.model.Hospital;
-import ar.edu.donaciones.model.Usuario;
+import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.service.AlertaService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class AlertaController {
@@ -33,15 +35,23 @@ public class AlertaController {
         return alertaService.crearAlerta(registroAlertaDto, hospital);
     }
 
+    @GetMapping("/all-alertas")
+    public List<Alerta> listaAlertas() {
+        return alertaService.allAlertas();
+    }
+
     @GetMapping("/detalle-alerta")
     public DetallesAlertaDto detallesAlerta(@RequestParam Long id) {
-
         try {
             Alerta alerta = alertaService.buscarAlerta(id);
             return alertaService.detallesAlerta(alerta);
         } catch (AlertaNoEncontradaException e) {
             return null;
         }
-        
+    }
+
+    @PutMapping("/estado-alerta")
+    public Alerta alertaFinalizada(@RequestParam Long id, @RequestParam EstadoAlerta estadoAlerta){
+        return alertaService.cambiarEstadoAlerta(id, estadoAlerta);
     }
 }

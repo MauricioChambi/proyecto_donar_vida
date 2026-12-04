@@ -1,5 +1,6 @@
 package ar.edu.donaciones.dto;
 
+import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.model.enums.TipoSangre;
 import ar.edu.donaciones.model.enums.TipoUrgencia;
 import lombok.Getter;
@@ -20,5 +21,7 @@ public class DetallesAlertaDto {
     private TipoUrgencia tipoUrgencia;
     @Getter @Setter
     private String descripcion;
+    @Getter @Setter
+    private EstadoAlerta estadoAlerta;
 
 }

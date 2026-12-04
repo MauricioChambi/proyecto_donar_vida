@@ -1,5 +1,6 @@
 package ar.edu.donaciones.model;
 
+import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.model.enums.TipoSangre;
 import ar.edu.donaciones.model.enums.TipoUrgencia;
 import jakarta.persistence.*;
@@ -28,6 +29,8 @@ public class Alerta {
     private String descripcion;
     @Getter @Setter
     private TipoUrgencia tipoUrgencia;
+    @Getter @Setter
+    private EstadoAlerta estadoAlerta;
 
     @ManyToOne
     @JoinColumn(name = "hospital_id")
