@@ -2,8 +2,6 @@ package ar.edu.donaciones.controllers;
 
 import ar.edu.donaciones.dto.PerfilDto;
 import ar.edu.donaciones.model.Donante;
-import ar.edu.donaciones.model.Hospital;
-import ar.edu.donaciones.model.Usuario;
 import ar.edu.donaciones.service.LoginService;
 import ar.edu.donaciones.service.PerfilService;
 import jakarta.servlet.http.HttpSession;
@@ -30,15 +28,6 @@ public class PerfilController {
         session.setAttribute("donante", donante);
 
         return loginService.buscarDonante(idUsuario);
-    }
-
-    @GetMapping("/hospital/{idUsuario}")
-    public Hospital perfilHospital(@PathVariable Long idUsuario, HttpSession session) {
-
-        Hospital hospital = loginService.buscarHospital(idUsuario);
-
-        session.setAttribute("hospital", hospital);
-        return hospital;
     }
 
     @PutMapping("/editar-perfil/{idUsuario}")

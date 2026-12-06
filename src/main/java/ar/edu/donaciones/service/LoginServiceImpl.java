@@ -49,11 +49,4 @@ public class LoginServiceImpl implements LoginService {
         return donante;
     }
 
-    @Override
-    public Hospital buscarHospital(Long idUsuario) {
-        Hospital hospital = hospitalRepository.findByUsuarioId(idUsuario)
-                .orElseThrow(() -> new UsuarioNoEncontradoException("usuario no encontrado"));
-
-        return hospital;
-    }
 }

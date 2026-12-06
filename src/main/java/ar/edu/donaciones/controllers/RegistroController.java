@@ -16,8 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/registro")
 public class RegistroController {
 
-    @Autowired
     private RegistroService registroService;
+
+    @Autowired
+    public RegistroController(RegistroService registroService) {
+        this.registroService = registroService;
+    }
 
     @PostMapping("/donantes")
     public Donante registrarDonante(@RequestBody RegistroDonanteDto registroDonanteDto) {

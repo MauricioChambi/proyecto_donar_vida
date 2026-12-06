@@ -13,7 +13,7 @@ public class RegistroControllerTest {
 
     @BeforeEach
     public void init() {
-        registroController = new RegistroController();
+        registroController = new RegistroController(this.registroService);
         registroService = mock(RegistroService.class);
     }
 

@@ -1,14 +1,14 @@
 package ar.edu.donaciones.repository;
 
 import ar.edu.donaciones.model.Donante;
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-@Repository
-public interface DonanteRepository extends JpaRepository<Donante, Long> {
+public interface DonanteRepository {
+
+    Donante save(Donante donante);
+
+    Optional<Donante> findById(Long id);
 
     Optional<Donante> findByUsuarioId(Long id);
 }
