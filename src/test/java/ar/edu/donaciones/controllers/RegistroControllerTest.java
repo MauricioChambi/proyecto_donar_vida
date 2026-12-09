@@ -40,7 +40,7 @@ public class RegistroControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(dto)))
                 .andExpect(handler().methodName("registrarDonante"))
-                .andExpect(status().isConflict()) // Cambia por el HttpStatus que devuelva tu controller (ej. isBadRequest() o isConflict())
+                .andExpect(status().isConflict())
                 .andExpect(content().string("Usuario ya registrado con este email")); // Opcional, si devuelves el mensaje
 
         // El verify() es opcional como buena práctica para confirmar que el controller llamó al service:
