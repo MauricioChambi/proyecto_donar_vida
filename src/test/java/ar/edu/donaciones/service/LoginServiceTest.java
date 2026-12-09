@@ -1,6 +1,6 @@
 package ar.edu.donaciones.service;
 
-import ar.edu.donaciones.dto.RegistroUsuarioDto;
+import ar.edu.donaciones.dto.LoginUsuarioRequestDto;
 import ar.edu.donaciones.model.Donante;
 import ar.edu.donaciones.model.Usuario;
 import ar.edu.donaciones.repository.DonanteRepository;
@@ -8,6 +8,8 @@ import ar.edu.donaciones.repository.HospitalRepository;
 import ar.edu.donaciones.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
 
@@ -22,25 +24,28 @@ public class LoginServiceTest {
     private LoginService loginService;
     private DonanteRepository donanteRepository;
     private HospitalRepository hospitalRepository;
+    private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     public void init() {
         this.usuarioRepository = mock(UsuarioRepository.class);
         this.donanteRepository = mock(DonanteRepository.class);
         this.hospitalRepository = mock(HospitalRepository.class);
-        this.loginService = new LoginServiceImpl(this.usuarioRepository, this.donanteRepository, this.hospitalRepository);
+        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.loginService = new LoginServiceImpl(this.usuarioRepository, this.donanteRepository,
+                this.hospitalRepository, this.passwordEncoder);
     }
 
     @Test
     public void dadoQueUnUsuarioRegistradoQuiereIniciarSessionLeDevuelveElUsuarioYaRegistrado() {
-        RegistroUsuarioDto registroUsuarioDto = new RegistroUsuarioDto();
+        LoginUsuarioRequestDto registroUsuarioDto = new LoginUsuarioRequestDto();
         registroUsuarioDto.setEmail("nandodelgado@gmail.com");
         registroUsuarioDto.setPassword("villaluzuriaga");
 
         Usuario usuario = new Usuario();
         usuario.setId(1L);
         usuario.setEmail(registroUsuarioDto.getEmail());
-        usuario.setPassword(registroUsuarioDto.getPassword());
+        usuario.setPassword(passwordEncoder.encode(registroUsuarioDto.getPassword()));
 
         when(usuarioRepository.save(any(Usuario.class))).thenReturn(usuario);
         when(usuarioRepository.findByEmail(registroUsuarioDto.getEmail())).thenReturn(Optional.of(usuario));
@@ -52,7 +57,7 @@ public class LoginServiceTest {
 
     @Test
     public void dadoQueElUsuarioSeLogioDevuelveUnUsuarioDeTipoDonante() {
-        RegistroUsuarioDto registroUsuarioDto = new RegistroUsuarioDto();
+        LoginUsuarioRequestDto registroUsuarioDto = new LoginUsuarioRequestDto();
         registroUsuarioDto.setEmail("nando@gmail.com");
 
         Usuario usuario = new Usuario();

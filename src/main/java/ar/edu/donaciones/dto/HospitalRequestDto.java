@@ -3,7 +3,7 @@ package ar.edu.donaciones.dto;
 import lombok.Getter;
 import lombok.Setter;
 
-public class RegistroHospitalDto {
+public class HospitalRequestDto {
 
     @Getter @Setter
     private String email;
@@ -15,6 +15,4 @@ public class RegistroHospitalDto {
     private String ubicacion;
     @Getter @Setter
     private String telefono;
-
-
 }

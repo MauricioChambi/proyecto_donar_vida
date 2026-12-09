@@ -1,13 +1,13 @@
 package ar.edu.donaciones.service;
 
-import ar.edu.donaciones.dto.RegistroDonanteDto;
-import ar.edu.donaciones.dto.RegistroHospitalDto;
-import ar.edu.donaciones.model.Donante;
-import ar.edu.donaciones.model.Hospital;
+import ar.edu.donaciones.dto.DonanteRequestDto;
+import ar.edu.donaciones.dto.DonanteResponseDto;
+import ar.edu.donaciones.dto.HospitalRequestDto;
+import ar.edu.donaciones.dto.HospitalResponseDto;
 
 public interface RegistroService {
-    Donante registrarDonante(RegistroDonanteDto registroDonanteDto);
+    DonanteResponseDto registrarDonante(DonanteRequestDto registroDonanteDto);
 
-    Hospital guardarHospital(RegistroHospitalDto registroHospitalDto);
+    HospitalResponseDto guardarHospital(HospitalRequestDto registroHospitalDto);
 
 }

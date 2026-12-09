@@ -1,6 +1,6 @@
 package ar.edu.donaciones.controllers;
 
-import ar.edu.donaciones.dto.RegistroUsuarioDto;
+import ar.edu.donaciones.dto.LoginUsuarioRequestDto;
 import ar.edu.donaciones.model.Usuario;
 import ar.edu.donaciones.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +19,7 @@ public class LoginController {
     }
 
     @GetMapping("/login")
-    public Usuario login(@RequestBody RegistroUsuarioDto registroUsuarioDto) {
+    public Usuario login(@RequestBody LoginUsuarioRequestDto registroUsuarioDto) {
         return loginService.buscarUsuario(registroUsuarioDto);
     }
 

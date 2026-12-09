@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://localhost:8080/registro/
+description: ""
+url: http://localhost:8080/registro/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \ \"tipoSangre\": \"A-POSITIVO\",\r
+
+    \ \"fecha\": \"2026-08-24\",\r
+
+    \ \"tiempo\": \"15:49:00\",\r
+
+    \ \"descripcion\": \"10 donantes por falta de stock\",\r
+
+    \ \"tipoUrgencia\": \"BAJO\"\r
+
+    }"
+order: 3373695914214237
