@@ -1,7 +1,6 @@
 package ar.edu.donaciones.repository;
 
 import ar.edu.donaciones.model.Donante;
-import ar.edu.donaciones.model.Usuario;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
@@ -38,9 +37,4 @@ public class DonanteRepositoryImpl implements DonanteRepository {
         return donantes.stream().findFirst();
     }
 
-    @Override
-    public Usuario buscarEmailExistente(String email) {
-        return (Usuario) entityManager.createQuery("SELECT 1 FROM Donante WHERE email = :usuarioEmail", Usuario.class)
-                .setParameter("usuarioEmail", email);
-    }
 }

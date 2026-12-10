@@ -90,9 +90,7 @@ public class RegistroServiceImpl implements RegistroService {
     }
 
     public Boolean validarEmailExistente(String email) {
-        Usuario usuario = this.donanteRepository.buscarEmailExistente(email);
-
-        return usuario != null;
+        return this.usuarioRepository.findByEmail(email).isPresent();
     }
 
     @Override
