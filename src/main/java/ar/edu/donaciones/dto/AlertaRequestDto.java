@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class RegistroAlertaDto {
+public class AlertaRequestDto {
 
     @Getter @Setter
     private TipoSangre tipoSangre;

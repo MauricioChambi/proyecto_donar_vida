@@ -11,5 +11,7 @@ public interface HospitalRepository {
 
     Optional<Hospital> findById(Long id);
 
+    Optional<Hospital> findEntidadByUsuarioId(Long id);
+
     HospitalResponseDto findByUsuarioId(Long id);
 }

@@ -30,6 +30,16 @@ public class HospitalRepositoryImpl implements HospitalRepository {
     }
 
     @Override
+    public Optional<Hospital> findEntidadByUsuarioId(Long id) {
+        List<Hospital> hospitales = entityManager
+                .createQuery("SELECT h FROM Hospital h WHERE h.usuario.id = :usuarioId", Hospital.class)
+                .setParameter("usuarioId", id)
+                .getResultList();
+
+        return hospitales.stream().findFirst();
+    }
+
+    @Override
     public HospitalResponseDto findByUsuarioId(Long id) {
         List<Hospital> hospitales = entityManager
                 .createQuery("SELECT h FROM Hospital h WHERE h.usuario.id = :usuarioId", Hospital.class)

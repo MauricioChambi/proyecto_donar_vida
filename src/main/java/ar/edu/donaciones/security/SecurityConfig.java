@@ -21,7 +21,7 @@ public class SecurityConfig {
                 // Definimos que rutas son publicas y que roles entran a cada una
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/registro/**").permitAll()
-                        .requestMatchers("/hospital/**", "/perfil/hospital/**").hasRole("HOSPITAL")
+                        .requestMatchers("/hospital/**", "/alerta/crear-alerta").hasRole("HOSPITAL")
                         .requestMatchers("/donante/**", "/perfil/donante/**", "/perfil/editar-perfil/**").hasRole("DONANTE")
                         .anyRequest().authenticated()
                 )

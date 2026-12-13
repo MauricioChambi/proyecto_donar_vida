@@ -1,15 +1,20 @@
 package ar.edu.donaciones.service;
 
+import ar.edu.donaciones.dto.AlertaRequestDto;
+import ar.edu.donaciones.dto.AlertaResponseDto;
 import ar.edu.donaciones.dto.DetallesAlertaDto;
-import ar.edu.donaciones.dto.RegistroAlertaDto;
 import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.exception.OpcionInvalidaException;
+import ar.edu.donaciones.exception.UsuarioNoEncontradoException;
 import ar.edu.donaciones.model.Alerta;
 import ar.edu.donaciones.model.Hospital;
+import ar.edu.donaciones.model.Usuario;
 import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.model.enums.TipoSangre;
 import ar.edu.donaciones.model.enums.TipoUrgencia;
 import ar.edu.donaciones.repository.AlertaRepository;
+import ar.edu.donaciones.repository.HospitalRepository;
+import ar.edu.donaciones.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,60 +25,97 @@ import java.util.List;
 @Transactional
 public class AlertaServiceImpl implements AlertaService {
 
-    private AlertaRepository alertaRepository;
+    private final AlertaRepository alertaRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final HospitalRepository hospitalRepository;
 
     @Autowired
-    public AlertaServiceImpl(AlertaRepository alertaRepository) {
+    public AlertaServiceImpl(AlertaRepository alertaRepository, UsuarioRepository usuarioRepository,
+                             HospitalRepository hospitalRepository) {
         this.alertaRepository = alertaRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.hospitalRepository = hospitalRepository;
     }
 
     @Override
-    public Alerta crearAlerta(RegistroAlertaDto registroAlertaDto, Hospital hospital) {
+    public AlertaResponseDto crearAlerta(AlertaRequestDto alertaRequestDto, String emailHospital) {
+        validarOpciones(alertaRequestDto);
+        Hospital hospital = obtenerHospital(emailHospital);
+        Alerta alerta = mapearAEntidad(alertaRequestDto, hospital);
+        Alerta alertaGuardada = this.alertaRepository.save(alerta);
+
+        return mapearAResponse(alertaGuardada);
+    }
+
+    private void validarOpciones(AlertaRequestDto alertaRequestDto) {
+        if (!validarElTipoDeSangre(alertaRequestDto.getTipoSangre())) {
+            throw new OpcionInvalidaException("Opcion invalida");
+        }
+        if (!validarElTipoDeUrgencia(alertaRequestDto.getTipoUrgencia())) {
+            throw new OpcionInvalidaException("Opcion invalida");
+        }
+    }
+
+    private Hospital obtenerHospital(String emailHospital) {
+        Usuario usuario = this.usuarioRepository.findByEmail(emailHospital)
+                .orElseThrow(() -> new UsuarioNoEncontradoException("Usuario no encontrado"));
+
+        return this.hospitalRepository.findEntidadByUsuarioId(usuario.getId())
+                .orElseThrow(() -> new UsuarioNoEncontradoException("Hospital no encontrado"));
+    }
+
+    private Alerta mapearAEntidad(AlertaRequestDto alertaRequestDto, Hospital hospital) {
         Alerta alerta = new Alerta();
-
-        if (!validarElTipoDeSangre(registroAlertaDto.getTipoSangre())) {
-            throw new OpcionInvalidaException("Opcion invalida");
-        }
-        if (!validarElTipoDeUrgencia(registroAlertaDto.getTipoUrgencia())) {
-            throw new OpcionInvalidaException("Opcion invalida");
-        }
-
-        alerta.setTipoSangre(registroAlertaDto.getTipoSangre());
-        alerta.setTipoUrgencia(registroAlertaDto.getTipoUrgencia());
-        alerta.setDescripcion(registroAlertaDto.getDescripcion());
-        alerta.setFecha(registroAlertaDto.getFecha());
-        alerta.setTiempo(registroAlertaDto.getTiempo());
+        alerta.setTipoSangre(alertaRequestDto.getTipoSangre());
+        alerta.setTipoUrgencia(alertaRequestDto.getTipoUrgencia());
+        alerta.setDescripcion(alertaRequestDto.getDescripcion());
+        alerta.setFecha(alertaRequestDto.getFecha());
+        alerta.setTiempo(alertaRequestDto.getTiempo());
         alerta.setEstadoAlerta(EstadoAlerta.PROCESO);
         alerta.setHospital(hospital);
-
-        return alertaRepository.save(alerta);
+        return alerta;
     }
 
-    public Boolean validarElTipoDeUrgencia(TipoUrgencia tipoUrgencia) {
-        switch (tipoUrgencia) {
-            case BAJO, MEDIO, URGENTE:
-                return true;
-            default:
-                return null;
+    private AlertaResponseDto mapearAResponse(Alerta alerta) {
+        AlertaResponseDto response = new AlertaResponseDto();
+        response.setTipoSangre(alerta.getTipoSangre());
+        response.setTipoUrgencia(alerta.getTipoUrgencia());
+        response.setDescripcion(alerta.getDescripcion());
+        response.setFecha(alerta.getFecha());
+        response.setTiempo(alerta.getTiempo());
+
+        if (alerta.getHospital() != null) {
+            response.setNombreHospital(alerta.getHospital().getNombre());
+            response.setUbicacionHospital(alerta.getHospital().getUbicacion());
+            response.setTelefonoHospital(alerta.getHospital().getTelefono());
         }
+
+        return response;
     }
 
-    public Boolean validarElTipoDeSangre(TipoSangre tipoSangre) {
-        switch (tipoSangre) {
-            case A_POSITIVO, A_NEGATIVO, B_POSITIVO, B_NEGATIVO,AB_POSITIVO, AB_NEGATIVO, O_POSITIVO,
-                 O_NEGETIVO:
-                return true;
-            default:
-                return false;
+    public boolean validarElTipoDeUrgencia(TipoUrgencia tipoUrgencia) {
+        if (tipoUrgencia == null) {
+            return false;
         }
+        return switch (tipoUrgencia) {
+            case BAJO, MEDIO, URGENTE -> true;
+        };
+    }
+
+    public boolean validarElTipoDeSangre(TipoSangre tipoSangre) {
+        if (tipoSangre == null) {
+            return false;
+        }
+        return switch (tipoSangre) {
+            case A_POSITIVO, A_NEGATIVO, B_POSITIVO, B_NEGATIVO, AB_POSITIVO, AB_NEGATIVO, O_POSITIVO, O_NEGETIVO ->
+                    true;
+        };
     }
 
     @Override
     public Alerta buscarAlerta(Long id) {
-        Alerta alerta = alertaRepository.findById(id)
+        return alertaRepository.findById(id)
                 .orElseThrow(() -> new AlertaNoEncontradaException("alerta no encontrada"));
-
-        return alerta;
     }
 
     @Override
@@ -92,9 +134,7 @@ public class AlertaServiceImpl implements AlertaService {
 
     @Override
     public List<Alerta> allAlertas() {
-        List<Alerta> listaAlerta = alertaRepository.findAll();
-
-        return listaAlerta;
+        return alertaRepository.findAll();
     }
 
     @Override

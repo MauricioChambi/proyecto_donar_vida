@@ -1,19 +1,21 @@
 package ar.edu.donaciones.controllers;
 
+import ar.edu.donaciones.dto.AlertaRequestDto;
+import ar.edu.donaciones.dto.AlertaResponseDto;
 import ar.edu.donaciones.dto.DetallesAlertaDto;
-import ar.edu.donaciones.dto.RegistroAlertaDto;
 import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.model.Alerta;
-import ar.edu.donaciones.model.Hospital;
 import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.service.AlertaService;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
+@RequestMapping("/alerta")
 public class AlertaController {
 
     private AlertaService alertaService;
@@ -24,18 +26,11 @@ public class AlertaController {
     }
 
     @PostMapping("/crear-alerta")
-    public Alerta crearAlerta(@RequestBody RegistroAlertaDto registroAlertaDto, HttpSession session) {
-
-        Hospital hospital = (Hospital) session.getAttribute("hospital");
-
-        if (hospital == null) {
-            return null;
-        }
-
-        return alertaService.crearAlerta(registroAlertaDto, hospital);
+    public ResponseEntity<AlertaResponseDto> crearAlerta(@RequestBody AlertaRequestDto alertaRequestDto, Principal principal) {
+        return ResponseEntity.ok(this.alertaService.crearAlerta(alertaRequestDto, principal.getName()));
     }
 
-    @GetMapping("/all-alertas")
+    @GetMapping("/obtener-alertas")
     public List<Alerta> listaAlertas() {
         return alertaService.allAlertas();
     }
