@@ -31,8 +31,8 @@ public class AlertaController {
     }
 
     @GetMapping("/obtener-alertas")
-    public List<Alerta> listaAlertas() {
-        return alertaService.allAlertas();
+    public ResponseEntity<List<Alerta>> listaAlertas(Principal principal) {
+        return ResponseEntity.ok(this.alertaService.allAlertas(principal.getName()));
     }
 
     @GetMapping("/detalle-alerta")

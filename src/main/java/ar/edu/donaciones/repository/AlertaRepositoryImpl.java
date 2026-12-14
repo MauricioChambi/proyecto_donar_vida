@@ -29,9 +29,9 @@ public class AlertaRepositoryImpl implements AlertaRepository {
     }
 
     @Override
-    public List<Alerta> findAll() {
-        return entityManager
-                .createQuery("SELECT a FROM Alerta a", Alerta.class)
+    public List<Alerta> findAll(Long idHospital) {
+        return entityManager.createQuery("SELECT * FROM alertas AS al WHERE hospital_id = :idHospital", Alerta.class)
+                .setParameter("idHospital", idHospital)
                 .getResultList();
     }
 }

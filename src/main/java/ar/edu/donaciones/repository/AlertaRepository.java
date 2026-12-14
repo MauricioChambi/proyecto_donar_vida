@@ -11,5 +11,5 @@ public interface AlertaRepository {
 
     Optional<Alerta> findById(Long id);
 
-    List<Alerta> findAll();
+    List<Alerta> findAll(Long idHospital);
 }

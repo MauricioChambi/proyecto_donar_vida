@@ -18,11 +18,15 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.matches;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -75,6 +79,35 @@ public class AlertaServiceTest {
         assertEquals("Calle 2", alertaResponseDto.getUbicacionHospital());
         assertEquals("555", alertaResponseDto.getTelefonoHospital());
         verify(this.alertaRepository).save(any(Alerta.class));
+    }
+
+    @Test
+    void dadoQueElUsuariosHospitalEntreASuPanelVeraTodasLasAlertasCreadas() {
+        Usuario usuario = new Usuario();
+        usuario.setId(2L);
+        usuario.setEmail("hospital@gmail.com");
+        Hospital hospital = new Hospital();
+        hospital.setId(4L);
+        hospital.setUsuario(usuario);
+
+        List<Alerta> misAlertas = new ArrayList<>();
+
+        Alerta alerta1 = new Alerta();
+        Alerta alerta2 = new Alerta();
+        Alerta alerta3 = new Alerta();
+
+        misAlertas.add(alerta1);
+        misAlertas.add(alerta2);
+        misAlertas.add(alerta3);
+
+        when(this.usuarioRepository.findByEmail(usuario.getEmail())).thenReturn(Optional.of(usuario));
+        when(this.hospitalRepository.findEntidadByUsuarioId(usuario.getId())).thenReturn(Optional.of(hospital));
+        when(this.alertaRepository.findAll(hospital.getId())).thenReturn(misAlertas);
+
+        List<Alerta> alertasRecibidas = this.alertaService.allAlertas(usuario.getEmail());
+
+        assertNotNull(alertasRecibidas);
+        assertEquals(3, alertasRecibidas.size());
     }
 
 }

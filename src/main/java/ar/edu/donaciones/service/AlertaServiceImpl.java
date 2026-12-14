@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -94,22 +95,11 @@ public class AlertaServiceImpl implements AlertaService {
     }
 
     public boolean validarElTipoDeUrgencia(TipoUrgencia tipoUrgencia) {
-        if (tipoUrgencia == null) {
-            return false;
-        }
-        return switch (tipoUrgencia) {
-            case BAJO, MEDIO, URGENTE -> true;
-        };
+        return tipoUrgencia != null;
     }
 
     public boolean validarElTipoDeSangre(TipoSangre tipoSangre) {
-        if (tipoSangre == null) {
-            return false;
-        }
-        return switch (tipoSangre) {
-            case A_POSITIVO, A_NEGATIVO, B_POSITIVO, B_NEGATIVO, AB_POSITIVO, AB_NEGATIVO, O_POSITIVO, O_NEGETIVO ->
-                    true;
-        };
+        return tipoSangre != null;
     }
 
     @Override
@@ -133,8 +123,15 @@ public class AlertaServiceImpl implements AlertaService {
     }
 
     @Override
-    public List<Alerta> allAlertas() {
-        return alertaRepository.findAll();
+    public List<Alerta> allAlertas(String email) {
+
+        Usuario usuario = this.usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new UsuarioNoEncontradoException("Usuario no encontrado"));
+
+        Hospital hospital = this.hospitalRepository.findEntidadByUsuarioId(usuario.getId())
+                .orElseThrow(() -> new UsuarioNoEncontradoException("Hospital no encontrado"));
+
+        return alertaRepository.findAll(hospital.getId());
     }
 
     @Override
