@@ -123,7 +123,7 @@ public class AlertaServiceImpl implements AlertaService {
     }
 
     @Override
-    public List<Alerta> allAlertas(String email) {
+    public List<AlertaResponseDto> allAlertas(String email) {
 
         Usuario usuario = this.usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new UsuarioNoEncontradoException("Usuario no encontrado"));

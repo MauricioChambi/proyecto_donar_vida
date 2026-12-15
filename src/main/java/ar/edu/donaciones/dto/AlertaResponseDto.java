@@ -3,11 +3,13 @@ package ar.edu.donaciones.dto;
 import ar.edu.donaciones.model.enums.TipoSangre;
 import ar.edu.donaciones.model.enums.TipoUrgencia;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+@NoArgsConstructor
 public class AlertaResponseDto {
 
     @Getter @Setter
@@ -27,5 +29,18 @@ public class AlertaResponseDto {
     private String ubicacionHospital;
     @Getter @Setter
     private String telefonoHospital;
+
+    public AlertaResponseDto(TipoSangre tipoSangre, LocalDate fecha, LocalTime tiempo, String descripcion,
+                             TipoUrgencia tipoUrgencia, String nombreHospital, String ubicacionHospital,
+                             String telefonoHospital) {
+        this.tipoSangre = tipoSangre;
+        this.fecha = fecha;
+        this.tiempo = tiempo;
+        this.descripcion = descripcion;
+        this.tipoUrgencia = tipoUrgencia;
+        this.nombreHospital = nombreHospital;
+        this.ubicacionHospital = ubicacionHospital;
+        this.telefonoHospital = telefonoHospital;
+    }
 
 }

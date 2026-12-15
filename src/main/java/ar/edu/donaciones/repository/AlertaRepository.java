@@ -1,5 +1,6 @@
 package ar.edu.donaciones.repository;
 
+import ar.edu.donaciones.dto.AlertaResponseDto;
 import ar.edu.donaciones.model.Alerta;
 
 import java.util.List;
@@ -11,5 +12,5 @@ public interface AlertaRepository {
 
     Optional<Alerta> findById(Long id);
 
-    List<Alerta> findAll(Long idHospital);
+    List<AlertaResponseDto> findAll(Long idHospital);
 }

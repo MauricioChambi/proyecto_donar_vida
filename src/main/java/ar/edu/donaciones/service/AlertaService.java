@@ -15,7 +15,7 @@ public interface AlertaService {
 
     DetallesAlertaDto detallesAlerta(Alerta alerta);
 
-    List<Alerta> allAlertas(String email);
+    List<AlertaResponseDto> allAlertas(String email);
 
     Alerta cambiarEstadoAlerta(Long id, EstadoAlerta estadoAlerta);
 }
