@@ -21,7 +21,7 @@ public class AlertaController {
     private AlertaService alertaService;
 
     @Autowired
-    public AlertaController(AlertaService alertaService){
+    public AlertaController(AlertaService alertaService) {
         this.alertaService = alertaService;
     }
 
@@ -36,17 +36,12 @@ public class AlertaController {
     }
 
     @GetMapping("/detalle-alerta")
-    public DetallesAlertaDto detallesAlerta(@RequestParam Long id) {
-        try {
-            Alerta alerta = alertaService.buscarAlerta(id);
-            return alertaService.detallesAlerta(alerta);
-        } catch (AlertaNoEncontradaException e) {
-            return null;
-        }
+    public ResponseEntity<DetallesAlertaDto> detallesAlerta(@RequestParam Long id) {
+        return ResponseEntity.ok(alertaService.detallesAlerta(id));
     }
 
     @PutMapping("/estado-alerta")
-    public Alerta alertaFinalizada(@RequestParam Long id, @RequestParam EstadoAlerta estadoAlerta){
-        return alertaService.cambiarEstadoAlerta(id, estadoAlerta);
+    public ResponseEntity<String> alertaFinalizada(@RequestParam Long id, @RequestParam EstadoAlerta estadoAlerta) {
+        return ResponseEntity.ok().body(this.alertaService.cambiarEstadoAlerta(id, estadoAlerta));
     }
 }

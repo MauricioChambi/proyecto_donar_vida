@@ -2,9 +2,12 @@ package ar.edu.donaciones.service;
 
 import ar.edu.donaciones.dto.AlertaRequestDto;
 import ar.edu.donaciones.dto.AlertaResponseDto;
+import ar.edu.donaciones.dto.DetallesAlertaDto;
+import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.model.Alerta;
 import ar.edu.donaciones.model.Hospital;
 import ar.edu.donaciones.model.Usuario;
+import ar.edu.donaciones.model.enums.EstadoAlerta;
 import ar.edu.donaciones.model.enums.TipoSangre;
 import ar.edu.donaciones.model.enums.TipoUrgencia;
 import ar.edu.donaciones.repository.AlertaRepository;
@@ -22,12 +25,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.matches;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -111,4 +111,12 @@ public class AlertaServiceTest {
         assertThat(alertasRecibidas).hasSize(3).contains(alerta3);
     }
 
+    @Test
+    void elSistemaHospitalQuiereCambiarElEstadoDeLaAlertaComoFinalizadoSaleError() {
+        when(this.alertaRepository.findById(00L)).thenReturn(Optional.empty());
+        AlertaNoEncontradaException alerta = assertThrows(AlertaNoEncontradaException.class,
+                () -> this.alertaService.buscarAlerta(00L));
+
+        assertEquals("alerta no encontrada", this.alertaService.cambiarEstadoAlerta(00L, null));
+    }
 }

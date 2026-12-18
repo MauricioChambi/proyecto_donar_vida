@@ -109,7 +109,9 @@ public class AlertaServiceImpl implements AlertaService {
     }
 
     @Override
-    public DetallesAlertaDto detallesAlerta(Alerta alerta) {
+    public DetallesAlertaDto detallesAlerta(Long id) {
+        Alerta alerta = this.buscarAlerta(id);
+
         DetallesAlertaDto detallesAlertaDto = new DetallesAlertaDto();
 
         detallesAlertaDto.setFecha(alerta.getFecha());
@@ -135,10 +137,13 @@ public class AlertaServiceImpl implements AlertaService {
     }
 
     @Override
-    public Alerta cambiarEstadoAlerta(Long id, EstadoAlerta estadoAlerta) {
-        Alerta alerta = buscarAlerta(id);
-
-        alerta.setEstadoAlerta(estadoAlerta);
-        return alerta;
+    public String cambiarEstadoAlerta(Long id, EstadoAlerta estadoAlerta) throws AlertaNoEncontradaException {
+        try {
+            Alerta alerta = buscarAlerta(id);
+            alerta.setEstadoAlerta(estadoAlerta);
+            return "ok";
+        }catch (AlertaNoEncontradaException e) {
+            return e.getMessage();
+        }
     }
 }

@@ -3,6 +3,7 @@ package ar.edu.donaciones.service;
 import ar.edu.donaciones.dto.AlertaRequestDto;
 import ar.edu.donaciones.dto.AlertaResponseDto;
 import ar.edu.donaciones.dto.DetallesAlertaDto;
+import ar.edu.donaciones.exception.AlertaNoEncontradaException;
 import ar.edu.donaciones.model.Alerta;
 import ar.edu.donaciones.model.enums.EstadoAlerta;
 
@@ -13,9 +14,9 @@ public interface AlertaService {
 
     Alerta buscarAlerta(Long id);
 
-    DetallesAlertaDto detallesAlerta(Alerta alerta);
+    DetallesAlertaDto detallesAlerta(Long id);
 
     List<AlertaResponseDto> allAlertas(String email);
 
-    Alerta cambiarEstadoAlerta(Long id, EstadoAlerta estadoAlerta);
+    String cambiarEstadoAlerta(Long id, EstadoAlerta estadoAlerta) throws AlertaNoEncontradaException;
 }
